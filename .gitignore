@@ -1,0 +1,7 @@
+venv/
+symptom_lora_checkpoints/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+Symptom2Disease.csv
+.DS_Store

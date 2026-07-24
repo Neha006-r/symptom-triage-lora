@@ -1,0 +1,11 @@
+transformers
+   datasets
+   peft
+   accelerate
+   evaluate
+   scikit-learn
+   pandas
+   matplotlib
+   torch
+   streamlit
+   shap
