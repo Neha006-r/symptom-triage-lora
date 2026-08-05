@@ -78,10 +78,9 @@ model, tokenizer = load_model()
 
 
 def predict_proba(texts):
-    """Takes a list of raw strings, returns softmax probabilities. Used by both
-    the classify tab and SHAP (SHAP needs a function: list[str] -> probabilities)."""
     inputs = tokenizer(list(texts), return_tensors="pt", truncation=True,
                        padding=True, max_length=64)
+    inputs.pop("token_type_ids", None)
     with torch.no_grad():
         logits = model(**inputs).logits
     return torch.softmax(logits, dim=-1).numpy()
